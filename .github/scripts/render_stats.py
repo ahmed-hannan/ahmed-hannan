@@ -29,6 +29,9 @@ query($login: String!) {
       totalCount
       nodes { stargazerCount }
     }
+    publicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
+      totalCount
+    }
     privateRepos: repositories(ownerAffiliations: OWNER, privacy: PRIVATE) {
       totalCount
     }
@@ -115,7 +118,7 @@ def collect(user):
         (issues, "Issues"),
         (stars, "Stars Earned"),
         (user["repositoriesContributedTo"]["totalCount"], "Contributed To"),
-        (user["repositories"]["totalCount"], "Repositories"),
+        (user["publicRepos"]["totalCount"], "Repositories"),
     ]
     kept = [c for c in candidates if c[0] > 0][:MAX_CELLS]
     return kept or candidates[:MAX_CELLS]
